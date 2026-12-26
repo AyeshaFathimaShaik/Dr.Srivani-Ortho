@@ -1427,3 +1427,224 @@
   color: var(--slate);
   letter-spacing: 0.02em;
 }
+
+
+/* =====================================================
+   HERO HEADING - CONTINUOUS TYPEWRITER
+===================================================== */
+.hero-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    margin-bottom: 22px;
+}
+
+.hero-title span {
+    display: block;
+    min-height: 1.2em;
+    white-space: nowrap;
+}
+
+.typing-white {
+    color: #F5F6FC;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.typing-gradient {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-style: italic;
+
+    background: linear-gradient(
+        110deg,
+        #C5B8FF,
+        #8CE9F5,
+        #B5A7FF
+    );
+
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: typingGradientFlow 5s linear infinite;
+}
+
+
+/* =====================================================
+   TAGLINE - TYPEWRITER + CROSSING SHINE
+===================================================== */
+/* =========================================
+   BRIGHT & SHARP HERO TAGLINE
+========================================= */
+
+.hero-sub {
+    position: relative;
+    font-weight: 600;
+    color: #E9E5FF;
+    opacity: 1;
+    text-shadow:
+        0 0 5px rgba(181, 167, 255, 0.45),
+        0 0 14px rgba(181, 167, 255, 0.25);
+}
+
+.typing-shine {
+    display: inline-block;
+    position: relative;
+    white-space: nowrap;
+
+    /* Brighter lavender-white-cyan gradient */
+    background: linear-gradient(
+        100deg,
+        #E4DEFF 0%,
+        #FFFFFF 25%,
+        #B5A7FF 45%,
+        #FFFFFF 55%,
+        #8CE9F5 75%,
+        #E4DEFF 100%
+    );
+
+    background-size: 250% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(0 0 5px rgba(181,167,255,0.45));
+
+    background-position: 100% center;
+}
+
+/* Brighter crossing shine */
+
+.typing-shine.shine-active {
+    animation: taglineShine 1.5s ease-in-out;
+}
+
+@keyframes taglineShine {
+    0% {
+        background-position: 100% center;
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.8)
+                drop-shadow(0 0 10px rgba(140,233,245,0.7));
+    }
+
+    100% {
+        background-position: -150% center;
+        filter: brightness(1);
+    }
+}
+
+/* =====================================================
+   HERO PARAGRAPH
+===================================================== */
+
+.hero-copy {
+    max-width: 590px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(0.94rem, 1.05vw, 1.02rem);
+    font-weight: 400;
+
+    line-height: 1.9;
+    letter-spacing: 0.005em;
+
+    color: #AEB8D1;
+}
+
+.hero-intro {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.04em;
+    font-weight: 600;
+    line-height: 1.7;
+
+    color: #F5F6FC;
+    margin-bottom: 12px;
+}
+
+.hero-description {
+    font-family: 'DM Sans', sans-serif;
+    color: #AEB8D1;
+    margin-bottom: 18px;
+}
+
+.hero-ending {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.12rem;
+    font-weight: 500;
+
+    color: #F5F6FC;
+    margin-top: 12px;
+}
+
+.hero-ending span {
+    display: inline-block;
+    color: #8CE9F5;
+    animation: heroSparkle 2s ease-in-out infinite;
+}
+
+@keyframes heroSparkle {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.3) rotate(20deg);
+        opacity: 1;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .hero-title {
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+
+    .hero-copy {
+        font-size: 0.94rem;
+        line-height: 1.8;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .hero-title {
+        font-size: 1.8rem;
+    }
+
+    .hero-copy {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .typing-gradient,
+    .typing-shine,
+    .hero-ending span {
+        animation: none !important;
+    }
+}
