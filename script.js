@@ -1394,3 +1394,133 @@ if (yrEl) {
   yrEl.textContent = new Date().getFullYear();
 
 }
+
+/* =====================================================
+   CONTINUOUS HERO TYPEWRITER ANIMATIONS
+===================================================== */
+
+function initialiseHeroTypewriter() {
+
+    const lineOne = document.getElementById("typing-line-one");
+    const lineTwo = document.getElementById("typing-line-two");
+    const tagline = document.getElementById("typing-tagline");
+
+    if (!lineOne || !lineTwo || !tagline) return;
+
+    const textOne = "Your Smile";
+    const textTwo = "Your Signature.";
+    const taglineText = "Every Smile Deserves Its Moment.";
+
+    const typingSpeed = 110;
+    const deletingSpeed = 65;
+
+    const pauseAfterTyping = 1800;
+    const pauseBeforeTyping = 500;
+
+    let indexOne = 0;
+    let indexTwo = 0;
+    let taglineIndex = 0;
+
+    let deleting = false;
+
+    // Main heading animation
+    function animateHeading() {
+
+        if (!deleting) {
+
+            if (indexOne < textOne.length) {
+
+                indexOne++;
+                lineOne.textContent = textOne.slice(0, indexOne);
+
+            } else if (indexTwo < textTwo.length) {
+
+                indexTwo++;
+                lineTwo.textContent = textTwo.slice(0, indexTwo);
+
+            } else {
+
+                deleting = true;
+                setTimeout(animateHeading, pauseAfterTyping);
+                return;
+            }
+
+            setTimeout(animateHeading, typingSpeed);
+
+        } else {
+
+            if (indexTwo > 0) {
+
+                indexTwo--;
+                lineTwo.textContent = textTwo.slice(0, indexTwo);
+
+            } else if (indexOne > 0) {
+
+                indexOne--;
+                lineOne.textContent = textOne.slice(0, indexOne);
+
+            } else {
+
+                deleting = false;
+                setTimeout(animateHeading, pauseBeforeTyping);
+                return;
+            }
+
+            setTimeout(animateHeading, deletingSpeed);
+        }
+    }
+
+    // Tagline animation
+    function animateTagline() {
+
+        if (taglineIndex < taglineText.length) {
+
+            taglineIndex++;
+
+            tagline.textContent = taglineText.slice(0, taglineIndex);
+
+            setTimeout(animateTagline, 85);
+
+        } else {
+
+            // Shine after the complete tagline appears
+            tagline.classList.remove("shine-active");
+
+            // Restart the shine animation
+            void tagline.offsetWidth;
+
+            tagline.classList.add("shine-active");
+
+            setTimeout(() => {
+
+                tagline.classList.remove("shine-active");
+
+                // Pause, clear and type again
+                setTimeout(() => {
+
+                    tagline.textContent = "";
+                    taglineIndex = 0;
+
+                    setTimeout(animateTagline, 500);
+
+                }, 2200);
+
+            }, 2200);
+        }
+    }
+
+    // Start both animations independently
+    animateHeading();
+    animateTagline();
+}
+
+
+/* =====================================================
+   INITIALISE
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    initialiseHeroTypewriter();
+
+});
